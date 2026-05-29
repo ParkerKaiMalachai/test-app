@@ -1,0 +1,135 @@
+@import 'tailwindcss';
+
+@theme {
+  --text-size-sm: 11px;
+  --leading-sm: 14px;
+  --leading-field: 16px;
+
+  --color-background: #1b1b1d;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #ffffffa3;
+  --color-primary-bg: #ffffff14;
+
+  --color-action-btn-bg-hover: #ffffff24;
+  --color-action-btn-bg-active: #ffffff33;
+
+  --color-tab-default-bg: #ffffff0a;
+  --color-tab-default-bg-hover: #ffffff06;
+  --color-tab-active-bg: #007aff;
+  --color-tab-active-bg-hover: #007bffe4;
+
+  --color-order-bg: #7fd7cc29;
+  --color-order-banquet-bg: #b348f729;
+  --color-order-border-bg: #7fd7cc;
+  --color-order-banquet-border-bg: #7b439e;
+  --color-reservation-queue-bg: #0097fd29;
+  --color-reservation-queue-border-bg: #007aff;
+  --color-reservation-bg: #ff704329;
+  --color-reservation-border-bg: #ff7043;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --text-h2: var(--text-size-sm);
+  --text-h2--line-height: var(--leading-sm);
+
+  --text-h1: 28px;
+  --text-h1--line-height: 20px;
+
+  --color-text-placeholder: var(--color-text-secondary);
+  --text-input: var(--text-size-sm);
+  --text-input--line-height: var(--leading-field);
+  --color-input-border: #ffffff29;
+
+  --spacing-container-x: 20px;
+
+  --cell-width: 80px;
+}
+
+html[data-theme='light'] {
+  --color-background: #f5f5f7;
+  --color-text-primary: #1b1b1d;
+  --color-text-secondary: #1b1b1da3;
+  --color-primary-bg: #00000014;
+
+  --color-action-btn-bg-hover: #00000024;
+  --color-action-btn-bg-active: #00000033;
+
+  --color-tab-default-bg: #0000000a;
+  --color-tab-default-bg-hover: #00000006;
+  --color-tab-active-bg: #007aff;
+  --color-tab-active-bg-hover: #007bffe4;
+
+  --color-input-border: #00000029;
+}
+
+@layer base {
+  body {
+    @apply bg-background;
+  }
+
+  h2 {
+    @apply font-sans text-h2 font-semibold text-text-primary;
+  }
+
+  h1 {
+    @apply font-sans text-h1 font-bold text-text-primary;
+  }
+
+  p,
+  .label {
+    @apply font-sans text-h2 font-normal text-text-primary;
+  }
+
+  span {
+    @apply font-sans text-h2 font-normal text-text-secondary;
+  }
+
+  header {
+    @apply bg-primary-bg px-[20px] py-[8px];
+  }
+
+  header input[type='text'] {
+    @apply font-sans text-input font-normal text-text-primary;
+    @apply placeholder:font-sans placeholder:text-input placeholder:font-normal placeholder:text-text-placeholder;
+  }
+}
+
+@utility app-container {
+  padding-inline: var(--spacing-container-x);
+}
+
+@utility cell-container {
+  border-width: 1px 1px 0px 0px;
+  border-style: solid;
+  border-color: var(--color-input-border);
+  width: var(--cell-width);
+}
+
+@utility order {
+  display: flex;
+  width: var(--cell-width);
+  gap: 4px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+@utility order-border {
+  width: 2px;
+  height: 100%;
+}
+
+@utility order-badge-text {
+  width: fit-content;
+  font-family: Inter;
+  font-weight: 600;
+  font-style: Semi Bold;
+  font-size: 8px;
+  leading-trim: NONE;
+  line-height: 8px;
+  letter-spacing: 0px;
+  color: var(--color-text-primary);
+}
+
+@utility cell-hover {
+  width: 80px;
+  z-index: 1000;
+}
